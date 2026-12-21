@@ -1,5 +1,9 @@
 //! Layer 3: Core Orchestration Engine (Pure Rust, zero Win32 unsafe calls).
 
+pub mod error;
+pub mod ports;
+pub mod types;
+
 /// Default drawer width percentage per SRS FR-001 / Data Dictionary (`DOCKED_APPS.width_percent`).
 pub const DEFAULT_WIDTH_PERCENT: u8 = 60;
 
