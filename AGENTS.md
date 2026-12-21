@@ -8,6 +8,7 @@ Mọi phiên làm việc trong repository này **bắt buộc** tuân thủ 5 nh
 ## 1. Nguồn sự thật & chia việc
 
 - **Nguồn sự thật duy nhất:** Mọi thiết kế kiến trúc, lược đồ SQLite, hành vi Windows/UI và tiêu chí nghiệm thu đều phải bám sát `docs/SRS.md`.
+- **Ngữ cảnh nhanh bắt buộc:** Đọc `docs/PROJECT_CONTEXT.md` trước mỗi task mới để nắm nhanh kiến trúc 5 lớp, lược đồ SQLite, hợp đồng IPC và các bất biến Windows (khi có mâu thuẫn, `docs/SRS.md` luôn là nguồn sự thật cao nhất).
 - **Quản lý tiến độ:** Theo dõi tại `docs/PLAN.md`. Mỗi task phải nhỏ và nguyên tử (thường phạm vi 1–3 file), có tiêu chí **pass/fail đo được** và dùng đúng 3 trạng thái:
   - `[ ]` — Chưa làm
   - `[~]` — Đang làm
@@ -61,3 +62,18 @@ Mọi phiên làm việc trong repository này **bắt buộc** tuân thủ 5 nh
 
 - Khi hoàn thành toàn bộ task trong một Phase, **dừng lại và báo cáo tổng kết Phase**.
 - Không tự ý chạy sang Phase tiếp theo trước khi người dùng mở phiên chat Reviewer độc lập và kiểm thử thực tế các hành vi Windows/UI (edge trigger, focus, animation, DPI/đa màn hình).
+
+---
+
+## 6. Quy tắc Atomic Commit & Auto-Push GitHub
+
+- **Mỗi commit = đúng 1 thay đổi logic nguyên tử:** Không gom lẫn refactor + tính năng mới + sửa docs không liên quan; nếu một task làm 2 phần tách biệt thì tách làm 2 commit riêng.
+- **Luôn commit và push qua cổng tự động:** Sử dụng:
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/atomic-commit.ps1 -Message "<type>(<scope>): <mô tả ngắn>" -Files "path1,path2"
+  ```
+  *(Hoặc trong phiên PowerShell trực tiếp: `& scripts/atomic-commit.ps1 -Message "..." -Files @("path1", "path2")`.)*
+  Cấm dùng `git add .`, `git add -A`, `git commit --no-verify`, `git push --force`, hoặc tự push trực tiếp lên `main`/`master`.
+- **Nhánh làm việc riêng:** Luôn làm việc trên nhánh feature/chore riêng (ví dụ `feat/phase-1`). Khi hoàn tất 1 Phase và pass review độc lập, báo người dùng duyệt để merge vào `main` (hoặc tạo PR nếu `gh` đã sẵn sàng).
+- **Cập nhật tiến độ sạch diff:** Cập nhật trạng thái `[x]` trong `docs/PLAN.md` kèm commit hash ngắn (hoặc tách thành commit `docs(plan): ...` nếu cần giữ diff code thuần khiết).
+- **Tiêu chí hoàn thành task:** Chỉ coi một task là xong khi cả `scripts/verify.ps1` pass, commit đã tạo và `git push` đã thành công (hoặc đã báo rõ lý do push chưa thực hiện được nếu thiếu remote/auth).
