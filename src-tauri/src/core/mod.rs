@@ -1,5 +1,6 @@
 //! Layer 3: Core Orchestration Engine (Pure Rust, zero Win32 unsafe calls).
 
+pub mod animator;
 pub mod error;
 pub mod layout;
 pub mod ports;
