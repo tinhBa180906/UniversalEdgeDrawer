@@ -1,13 +1,63 @@
+# --- Node / Vite / React / TypeScript ---
 node_modules/
 dist/
-src-tauri/target/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+.eslintcache
+*.local
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Rust / Tauri v2 / Windows Build ---
 target/
-.env
-.env.*
+src-tauri/target/
+*.exe
+*.msi
+*.pdb
+*.dll
+
+# --- SQLite & Runtime Snapshots ---
 *.db
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# --- Secrets, Windows Code Signing & Local MCP Config ---
+.env
+.env.*
+!.env.example
+.agents/mcp_config.json
+mcp_config.json
+*.pfx
+*.p12
+*.key
+*.pem
+*.snk
+*.cer
+
+# --- Python (gemini_mcp.py) ---
 __pycache__/
 *.pyc
-.agents/mcp_config.json
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Test Artifacts, Logs & OS/IDE ---
+*.log
+tmp/
+temp/
+playwright-report/
+test-results/
 Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
