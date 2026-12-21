@@ -116,6 +116,27 @@ if (Test-Path $TauriCargoPath) {
 if (-not $CargoDir) {
     Write-Host "[SKIP] Rust / Tauri Check: Cargo.toml not found (checked src-tauri/Cargo.toml and Cargo.toml)." -ForegroundColor Yellow
 } else {
+    # Ensure MSVC linker is available in PATH when running from restricted/sandboxed shells
+    if (-not (Get-Command link.exe -ErrorAction SilentlyContinue)) {
+        $VcVarsCandidates = @(
+            "C:\Program Files\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat",
+            "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat",
+            "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat",
+            "C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvars64.bat",
+            "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat"
+        )
+        foreach ($candidate in $VcVarsCandidates) {
+            if (Test-Path $candidate) {
+                cmd /c "`"$candidate`" >nul && set" | ForEach-Object {
+                    if ($_ -match '^([^=]+)=(.*)$') {
+                        [System.Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process')
+                    }
+                }
+                break
+            }
+        }
+    }
+
     Push-Location $CargoDir
     try {
         Invoke-Gate -Name "Rust Clippy (cargo clippy --all-targets -- -D warnings)" -Action {
