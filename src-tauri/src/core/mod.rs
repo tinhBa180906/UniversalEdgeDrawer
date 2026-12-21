@@ -4,6 +4,7 @@ pub mod animator;
 pub mod error;
 pub mod layout;
 pub mod ports;
+pub mod state_machine;
 pub mod types;
 
 /// Default drawer width percentage per SRS FR-001 / Data Dictionary (`DOCKED_APPS.width_percent`).
