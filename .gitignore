@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+target/
+.env
+.env.*
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.agents/mcp_config.json
+Thumbs.db
