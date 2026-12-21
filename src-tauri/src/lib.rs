@@ -6,4 +6,5 @@
 //! - `storage`: Local persistence (atomic JSON crash snapshots, SQLite WAL in Phase 2).
 
 pub mod core;
+pub mod os;
 pub mod storage;
