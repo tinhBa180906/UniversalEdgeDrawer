@@ -5,4 +5,6 @@
 #[cfg(windows)]
 pub mod display;
 #[cfg(windows)]
+pub mod hooks;
+#[cfg(windows)]
 pub mod window_manager;
